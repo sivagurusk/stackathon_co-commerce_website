@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYBERWARE — Next-Gen Hardware & Cybernetics Store</title>
+  <meta name="description" content="Premium Cyberpunk E-Commerce Store featuring direct neural implants, gaming hardware, smart HUD eyewear, and quantum gadgets.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Spider Web Canvas Particle Background -->
+  <canvas id="spider-web-canvas"></canvas>
+
+  <!-- Custom Glowing Neon Cursor -->
+  <div class="custom-cursor"></div>
+  <div class="cursor-trail"></div>
+
+  <!-- Full Screen Cyberpunk Login Page Overlay -->
+  <div id="login-overlay" class="login-overlay active">
+    <div class="login-container">
+      <div class="login-header">
+        <div class="login-logo"><i class="fas fa-microchip"></i> CYBERWARE</div>
+        <h2>AUTHENTICATION TERMINAL</h2>
+        <p class="login-subtitle">Select your user account tier to access the Cyberware Matrix</p>
+      </div>
+
+      <div class="role-selection-grid">
+        <!-- Free User Option Card -->
+        <div class="role-card free-card" onclick="loginAs('free', 'Free Explorer')">
+          <div class="role-badge-free"><i class="fas fa-user"></i> STANDARD BUYER</div>
+          <h3>FREE USER</h3>
+          <p class="role-desc">Ideal for users looking to explore and buy cutting-edge cybernetics.</p>
+          <div class="role-permissions">
+            <div class="permission-item allowed"><i class="fas fa-check-circle"></i> Browse All Cyber Catalog</div>
+            <div class="permission-item allowed"><i class="fas fa-check-circle"></i> Buy Items & Instant Checkout</div>
+            <div class="permission-item allowed"><i class="fas fa-check-circle"></i> Wishlist & Coupon Discounts</div>
+            <div class="permission-item restricted"><i class="fas fa-lock"></i> Sell / List Items (Blocked)</div>
+          </div>
+          <button class="btn btn-secondary role-action-btn">ENTER AS FREE USER (BUY ONLY)</button>
+        </div>
+
+        <!-- Subscriber User Option Card -->
+        <div class="role-card sub-card" onclick="loginAs('subscriber', 'VIP CyberTrader')">
+          <div class="role-badge-sub"><i class="fas fa-crown"></i> PRO SUBSCRIBER ⚡</div>
+          <h3>SUBSCRIBER USER</h3>
+          <p class="role-desc">Full seller access. Buy products AND post your own cyberware for sale!</p>
+          <div class="role-permissions">
+            <div class="permission-item allowed"><i class="fas fa-check-circle"></i> Everything in Free Tier</div>
+            <div class="permission-item highlight"><i class="fas fa-bolt"></i> <strong>BUY & SELL Products</strong></div>
+            <div class="permission-item allowed"><i class="fas fa-check-circle"></i> Instant Seller Marketplace Portal</div>
+            <div class="permission-item allowed"><i class="fas fa-check-circle"></i> Golden VIP Seller Badge</div>
+          </div>
+          <button class="btn btn-primary role-action-btn sub-btn-action">ENTER AS SUBSCRIBER (BUY & SELL)</button>
+        </div>
+      </div>
+
+      <!-- Custom Account Login Form -->
+      <div class="custom-login-box">
+        <div class="login-divider"><span>OR QUICK LOGIN WITH CUSTOM NAME</span></div>
+        <form id="custom-login-form" onsubmit="handleCustomLoginForm(event)">
+          <div class="login-form-group">
+            <input type="text" id="custom-username-input" placeholder="Enter your Cyber Name (e.g. Alex_Viper)" required class="login-input">
+            <select id="custom-role-select" class="login-select">
+              <option value="free">Free User (Only Buy)</option>
+              <option value="subscriber">Subscriber User (Buy & Sell)</option>
+            </select>
+            <button type="submit" class="btn btn-primary login-submit-btn"><i class="fas fa-sign-in-alt"></i> LOGIN</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <i class="fas fa-microchip"></i> CYBERWARE
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="#hero" class="nav-link active">HOME</a></li>
+        <li><a href="#deals" class="nav-link">FLASH DEALS ⚡</a></li>
+        <li><a href="#shop" class="nav-link">SHOP CATALOG</a></li>
+        <li><a href="#footer" class="nav-link">CONTACT</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Sell Item Button -->
+        <button class="btn-sell-nav" id="nav-sell-btn" onclick="handleSellClick()" title="List Item for Sale">
+          <i class="fas fa-plus-circle"></i> SELL ITEM
+        </button>
+
+        <!-- User Profile & Tier Display -->
+        <div class="user-status-container">
+          <button class="user-tier-pill" id="user-tier-pill" onclick="openUserModal()" title="Manage Account / Switch Role">
+            <span id="user-tier-badge" class="tier-badge free-badge">FREE BUYER</span>
+            <span id="user-name-display" class="user-name">User</span>
+            <i class="fas fa-user-circle"></i>
+          </button>
+        </div>
+
+        <button class="nav-icon-btn" id="wishlist-btn" title="Wishlist">
+          <i class="far fa-heart"></i>
+          <span class="badge-count" id="wishlist-badge">0</span>
+        </button>
+
+        <button class="nav-icon-btn" id="cart-btn" title="Shopping Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge-count" id="cart-badge">0</span>
+        </button>
+
+        <button class="hamburger" aria-label="Toggle Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-underline"></div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <h1>FUTURE TECH HARDWARE</h1>
+          <p class="hero-subtitle">
+            <span class="typing-text"></span>
+            <span class="typing-cursor"></span>
+          </p>
+          <p class="hero-description">
+            Equip yourself with state-of-the-art cybernetics, augmented HUD glasses, quantum peripherals, and tactical bionic accessories built for the digital era.
+          </p>
+          <div class="hero-buttons">
+            <a href="#shop" class="btn btn-primary">
+              <i class="fas fa-bolt"></i> SHOP CATALOG
+            </a>
+            <a href="#deals" class="btn btn-secondary">
+              <i class="fas fa-fire"></i> FLASH DEALS
+            </a>
+          </div>
+        </div>
+
+        <!-- Circular Showcase Visual Element -->
+        <div class="hero-circle-wrap">
+          <div class="hero-circle">
+            <div class="circle-outer"></div>
+            <div class="circle-middle"></div>
+            <div class="circle-inner">
+              <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80" alt="Cyberware Hero Feature">
+            </div>
+            <div class="circle-stat stat-1">
+              <h3>4.9★</h3>
+              <p>USER RATING</p>
+            </div>
+            <div class="circle-stat stat-2">
+              <h3>10K+</h3>
+              <p>ORDERS SHIPPED</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flash Deals Section -->
+  <section id="deals" class="deals-section">
+    <div class="container">
+      <div class="deals-header">
+        <div class="deals-title-box">
+          <span class="deals-badge-flashing"><i class="fas fa-bolt"></i> LIMITED TIME MATRIX SALE</span>
+          <h2 class="section-title">FLASH <span>DEALS ⚡</span></h2>
+          <p class="deals-subtitle">Exclusive high-performance cyberware at up to 30% OFF. Grab them before stock runs out!</p>
+        </div>
+        <div class="countdown-container">
+          <span class="countdown-label"><i class="far fa-clock"></i> ENDS IN:</span>
+          <div class="timer-box">
+            <div class="timer-segment"><span id="deal-hours">05</span><label>HOURS</label></div>
+            <span class="timer-colon">:</span>
+            <div class="timer-segment"><span id="deal-minutes">24</span><label>MINS</label></div>
+            <span class="timer-colon">:</span>
+            <div class="timer-segment"><span id="deal-seconds">18</span><label>SECS</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="deals-grid" class="deals-grid">
+        <!-- Dynamically rendered via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Section -->
+  <section id="shop" class="shop-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <h2 class="section-title">CYBER <span>CATALOG</span></h2>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="filter-bar">
+        <div class="category-pills">
+          <button class="pill-btn active" data-category="all">ALL ITEMS</button>
+          <button class="pill-btn flash-pill" data-category="flash"><i class="fas fa-bolt"></i> FLASH DEALS</button>
+          <button class="pill-btn wishlist-pill" data-category="wishlist"><i class="fas fa-heart"></i> WISHLIST</button>
+          <button class="pill-btn" data-category="cybernetics">CYBERNETICS</button>
+          <button class="pill-btn" data-category="gaming">GAMING GEAR</button>
+          <button class="pill-btn" data-category="wearables">WEARABLES</button>
+          <button class="pill-btn" data-category="quantum">QUANTUM TECH</button>
+        </div>
+
+        <div class="search-sort-group">
+          <div class="search-input-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search-input" placeholder="Search cyberware...">
+          </div>
+
+          <select id="sort-select" class="sort-select">
+            <option value="default">Sort by: Default</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="products-grid" class="products-grid">
+        <!-- Dynamically rendered via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Drawer Backdrop & Sidebar -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title"><i class="fas fa-shopping-bag"></i> CYBER CART</div>
+      <button id="close-cart-btn" class="close-btn">&times;</button>
+    </div>
+
+    <div id="cart-items-list" class="cart-items-list">
+      <!-- Dynamic cart items rendered here -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="promo-row">
+        <input type="text" id="promo-input" placeholder="Promo code (e.g. CYBER2026)">
+        <button id="apply-promo-btn" class="btn btn-secondary" style="padding: 0.5rem 1rem;">APPLY</button>
+      </div>
+
+      <div class="summary-row">
+        <span>Subtotal:</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <div class="summary-row">
+        <span>Promo Discount:</span>
+        <span id="cart-discount">-$0.00</span>
+      </div>
+      <div class="summary-row summary-total">
+        <span>TOTAL:</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+
+      <button id="checkout-btn" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+        PROCEED TO CHECKOUT
+      </button>
+    </div>
+  </aside>
+
+  <!-- Quick View / Checkout Modal Window -->
+  <div id="modal-window" class="modal-window">
+    <button id="close-modal-btn" class="close-btn" style="position: absolute; top: 15px; right: 20px; z-index: 20;">&times;</button>
+    <div id="modal-body" class="modal-body">
+      <!-- Dynamic Content -->
+    </div>
+  </div>
+
+  <!-- Toast Notification Area -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo"><i class="fas fa-microchip"></i> CYBERWARE</a>
+          <p>Next-generation cybernetic equipment, tactical smart wearables, and gaming hardware. High performance guaranteed.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">CATEGORIES</h4>
+          <ul class="footer-links">
+            <li><a href="#shop">Neural Interfaces</a></li>
+            <li><a href="#shop">Augmented HUD Glasses</a></li>
+            <li><a href="#shop">Quantum Gaming Gear</a></li>
+            <li><a href="#shop">Bionic Accessories</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">SUPPORT</h4>
+          <ul class="footer-links">
+            <li><a href="#">Order Tracking</a></li>
+            <li><a href="#">Cyber Care Warranty</a></li>
+            <li><a href="#">Encrypted Payment</a></li>
+            <li><a href="#">24/7 Tech Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">STAY UPDATED</h4>
+          <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom: 0.8rem;">Subscribe for cyber drop alerts & promo discounts.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Enter your email...">
+            <button class="btn btn-primary" style="padding: 0.6rem 1rem;">JOIN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 CYBERWARE Store. Crafted with Cyber Matrix Aesthetic. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
